@@ -29,9 +29,7 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         emit(
           CategoryLoaded(
             categories: categories,
-            selectedCategoryId: categories.isNotEmpty
-                ? 'all'
-                : '',
+            selectedCategoryId: categories.isNotEmpty ? 'all' : '',
           ),
         );
       },
