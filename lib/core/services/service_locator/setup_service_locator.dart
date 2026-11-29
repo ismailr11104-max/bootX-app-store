@@ -48,6 +48,13 @@ import 'package:bootx_app/features/product_details/data/repo/product_details_rep
 import 'package:bootx_app/features/product_details/domain/repo/product_details_repositor.dart';
 import 'package:bootx_app/features/product_details/domain/usecade/get_product_details_usecase.dart';
 import 'package:bootx_app/features/product_details/presentation/controller/product_detlais_bloc.dart';
+import 'package:bootx_app/features/profile/data/data_source/profile_remote_data_source.dart';
+import 'package:bootx_app/features/profile/data/data_source/profile_remote_data_source_impl.dart';
+import 'package:bootx_app/features/profile/data/repo/profile_repository_impl.dart';
+import 'package:bootx_app/features/profile/domain/repo/profile_repository.dart';
+import 'package:bootx_app/features/profile/domain/usecase/get_profile_usecase.dart';
+import 'package:bootx_app/features/profile/domain/usecase/update_profile_usecase.dart';
+import 'package:bootx_app/features/profile/presentation/controller/profile_bloc.dart';
 import 'package:bootx_app/features/search/data/data_source/search_history_local_data_source.dart';
 import 'package:bootx_app/features/search/data/data_source/search_history_local_data_source_impl.dart';
 import 'package:bootx_app/features/search/data/data_source/search_remote_data_source.dart';
@@ -66,7 +73,10 @@ final getIt = GetIt.instance;
 
 void setupServiceLocator() {
   // Core
-  getIt.registerLazySingleton<Dio>(() => ApiDioConfig.createDio());
+  getIt.registerLazySingleton<PrefManger>(() => PrefManger.SharedPrefManger());
+  getIt.registerLazySingleton<Dio>(
+    () => ApiDioConfig.createDio(getIt<PrefManger>()),
+  );
   getIt.registerLazySingleton<ApiService>(() => ApiServiceImpl(getIt<Dio>()));
 
   // Sign In Feature
@@ -74,8 +84,10 @@ void setupServiceLocator() {
     () => SignInRemoteDataSourceImpl(getIt<ApiService>()),
   );
   getIt.registerLazySingleton<SignInRepository>(
-    () =>
-        SignInRepositoryImpl(remoteDataSource: getIt<SignInRemoteDataSource>()),
+    () => SignInRepositoryImpl(
+      remoteDataSource: getIt<SignInRemoteDataSource>(),
+      prefManger: getIt<PrefManger>(),
+    ),
   );
   getIt.registerFactory<SignInBloc>(
     () => SignInBloc(getIt<SignInRepository>()),
@@ -86,8 +98,10 @@ void setupServiceLocator() {
     () => SignUpRemoteDataSourceImpl(getIt<ApiService>()),
   );
   getIt.registerLazySingleton<SignUpRepository>(
-    () =>
-        SignUpRepositoryImpl(remoteDataSource: getIt<SignUpRemoteDataSource>()),
+    () => SignUpRepositoryImpl(
+      remoteDataSource: getIt<SignUpRemoteDataSource>(),
+      prefManger: getIt<PrefManger>(),
+    ),
   );
   getIt.registerFactory<SignUpBloc>(
     () => SignUpBloc(repository: getIt<SignUpRepository>()),
@@ -122,48 +136,33 @@ void setupServiceLocator() {
   );
 
   // Search Feature
-
-  // Remote Data Source
   getIt.registerLazySingleton<SearchRemoteDataSource>(
     () => SearchRemoteDataSourceImpl(getIt<ApiService>()),
   );
-
-  // Search Repository
   getIt.registerLazySingleton<SearchRepository>(
     () =>
         SearchRepositoryImpl(remoteDataSource: getIt<SearchRemoteDataSource>()),
   );
-
-  // Search UseCase
   getIt.registerLazySingleton<SearchProductsUseCase>(
     () => SearchProductsUseCase(getIt<SearchRepository>()),
   );
-
-  // History Local Data Source
   getIt.registerLazySingleton<SearchHistoryLocalDataSource>(
     () => SearchHistoryLocalDataSourceImpl(prefManger: getIt<PrefManger>()),
   );
-
-  // History Repository
   getIt.registerLazySingleton<SearchHistoryRepository>(
     () => SearchHistoryRepositoryImpl(
       localDataSource: getIt<SearchHistoryLocalDataSource>(),
     ),
   );
-
-  // History UseCases
   getIt.registerLazySingleton<GetSearchHistoryUseCase>(
     () => GetSearchHistoryUseCase(getIt<SearchHistoryRepository>()),
   );
-
   getIt.registerLazySingleton<SaveSearchQueryUseCase>(
     () => SaveSearchQueryUseCase(getIt<SearchHistoryRepository>()),
   );
-
   getIt.registerLazySingleton<DeleteSearchQueryUseCase>(
     () => DeleteSearchQueryUseCase(getIt<SearchHistoryRepository>()),
   );
-
   getIt.registerFactory<SearchBloc>(
     () => SearchBloc(
       searchProductsUseCase: getIt<SearchProductsUseCase>(),
@@ -172,23 +171,17 @@ void setupServiceLocator() {
       deleteSearchQueryUseCase: getIt<DeleteSearchQueryUseCase>(),
     ),
   );
-  getIt.registerLazySingleton<PrefManger>(() => PrefManger.SharedPrefManger());
-  // Data Source
+
+  // Product Details Feature
   getIt.registerLazySingleton<ProductDetailsRemoteDataSource>(
     () => ProductDetailsRemoteDataSourceImpl(getIt<ApiService>()),
   );
-
-  // Repository
   getIt.registerLazySingleton<ProductDetailsRepository>(
     () => ProductDetailsRepositoryImpl(getIt<ProductDetailsRemoteDataSource>()),
   );
-
-  // UseCase
   getIt.registerLazySingleton<GetProductDetailsUseCase>(
     () => GetProductDetailsUseCase(getIt<ProductDetailsRepository>()),
   );
-
-  // Bloc
   getIt.registerFactory<ProductDetailsBloc>(
     () => ProductDetailsBloc(getIt<GetProductDetailsUseCase>()),
   );
@@ -218,34 +211,27 @@ void setupServiceLocator() {
   );
 
   // Cart Feature
-
   getIt.registerLazySingleton<CartRemoteDataSource>(
     () => CartRemoteDataSourceImpl(getIt<ApiService>()),
   );
-
   getIt.registerLazySingleton<CartRepository>(
     () => CartRepositoryImpl(getIt<CartRemoteDataSource>()),
   );
-
   getIt.registerLazySingleton<GetCartUseCase>(
     () => GetCartUseCase(getIt<CartRepository>()),
   );
-
   getIt.registerLazySingleton<AddToCartUseCase>(
     () => AddToCartUseCase(getIt<CartRepository>()),
   );
   getIt.registerLazySingleton<UpdateCartItemUseCase>(
     () => UpdateCartItemUseCase(getIt<CartRepository>()),
   );
-
   getIt.registerLazySingleton<RemoveCartItemUseCase>(
     () => RemoveCartItemUseCase(getIt<CartRepository>()),
   );
-
   getIt.registerLazySingleton<ClearCartUseCase>(
     () => ClearCartUseCase(getIt<CartRepository>()),
   );
-
   getIt.registerFactory<CartBloc>(
     () => CartBloc(
       getCart: getIt<GetCartUseCase>(),
@@ -253,6 +239,26 @@ void setupServiceLocator() {
       updateCartItem: getIt<UpdateCartItemUseCase>(),
       removeCartItem: getIt<RemoveCartItemUseCase>(),
       clearCart: getIt<ClearCartUseCase>(),
+    ),
+  );
+
+  // Profile Feature
+  getIt.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(getIt<ProfileRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetProfileUseCase>(
+    () => GetProfileUseCase(getIt<ProfileRepository>()),
+  );
+  getIt.registerLazySingleton<UpdateProfileUseCase>(
+    () => UpdateProfileUseCase(getIt<ProfileRepository>()),
+  );
+  getIt.registerFactory<ProfileBloc>(
+    () => ProfileBloc(
+      getProfileUseCase: getIt<GetProfileUseCase>(),
+      updateProfileUseCase: getIt<UpdateProfileUseCase>(),
     ),
   );
 }
