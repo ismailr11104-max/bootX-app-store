@@ -1,14 +1,19 @@
+import 'package:bootx_app/core/entity/user_entity.dart';
 import 'package:bootx_app/core/error/exceptions.dart';
 import 'package:bootx_app/core/error/failures.dart';
+import 'package:bootx_app/core/services/shared_preferences/shared_pref_manger.dart';
 import 'package:bootx_app/features/auth/data/date_sourse/sign_in_remote_data_source.dart';
-import 'package:bootx_app/features/auth/domain/entity/user_entity.dart';
 import 'package:bootx_app/features/auth/domain/repo/sign_in_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class SignInRepositoryImpl implements SignInRepository {
   final SignInRemoteDataSource remoteDataSource;
+  final PrefManger prefManger;
 
-  SignInRepositoryImpl({required this.remoteDataSource});
+  SignInRepositoryImpl({
+    required this.remoteDataSource,
+    required this.prefManger,
+  });
 
   @override
   Future<Either<Failure, UserEntity>> signIn({
@@ -20,9 +25,10 @@ class SignInRepositoryImpl implements SignInRepository {
         email: email,
         password: password,
       );
-
-      // ملاحظة: يمكنك حفظ authResponse.accessToken هنا عبر LocalDataSource مستقبلاً
-
+      await prefManger.saveTokens(
+        accessToken: authResponse.accessToken,
+        refreshToken: authResponse.refreshToken,
+      );
       return Right(authResponse.user);
     } on AuthException catch (e) {
       return Left(AuthFailure(e.message));

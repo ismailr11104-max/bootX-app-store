@@ -12,4 +12,5 @@ class ApiConstance {
   static const String cart = '/api/cart';
   static String removeCartItem(String productId) => '/api/cart/$productId';
   static String updateCartItem(String productId) => '/api/cart/$productId';
+  static const String authProfile = 'api/auth/profile';
 }
