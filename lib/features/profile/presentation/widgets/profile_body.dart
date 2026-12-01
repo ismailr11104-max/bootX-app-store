@@ -1,4 +1,6 @@
 import 'package:bootx_app/core/entity/user_entity.dart';
+import 'package:bootx_app/core/helper_functions/build_bar.dart';
+import 'package:bootx_app/features/auth/presentation/page/sign_in_page.dart';
 import 'package:bootx_app/features/profile/presentation/controller/profile_bloc.dart';
 import 'package:bootx_app/features/profile/presentation/widgets/edit_profile_body.dart';
 import 'package:bootx_app/features/profile/presentation/widgets/profile_header_widget.dart';
@@ -46,7 +48,15 @@ class ProfileBody extends StatelessWidget {
         ProfileMenuItemWidget(
           icon: Icons.logout_outlined,
           title: 'Sign Out',
-          onTap: () {},
+          onTap: () {
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(SignInPage.signInRouts, (route) => false);
+            ShowBar(
+              context,
+              'You have been successfully logged out of your account.',
+            );
+          },
         ),
       ],
     );
