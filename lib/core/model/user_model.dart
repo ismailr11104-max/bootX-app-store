@@ -1,4 +1,4 @@
-import 'package:bootx_app/features/auth/domain/entity/user_entity.dart';
+import 'package:bootx_app/core/entity/user_entity.dart';
 
 class UserModel extends UserEntity {
   const UserModel({

@@ -54,4 +54,26 @@ class PrefManger {
   clear() async {
     await _preferences.clear();
   }
+
+  static const String _tokenKey = 'access_token';
+  static const String _refreshTokenKey = 'refresh_token';
+
+  Future<bool> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+  }) async {
+    await _preferences.setString(_refreshTokenKey, refreshToken);
+    return await _preferences.setString(_tokenKey, accessToken);
+  }
+
+  String? getAccessToken() {
+    return _preferences.getString(_tokenKey);
+  }
+
+  Future<void> clearTokens() async {
+    await _preferences.remove(_tokenKey);
+    await _preferences.remove(_refreshTokenKey);
+  }
+
+  String? getUserName() => getString('user_name');
 }
