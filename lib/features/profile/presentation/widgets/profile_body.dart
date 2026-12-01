@@ -1,6 +1,6 @@
 import 'package:bootx_app/core/entity/user_entity.dart';
 import 'package:bootx_app/features/profile/presentation/controller/profile_bloc.dart';
-import 'package:bootx_app/features/profile/presentation/widgets/edit_profile_bottom_sheet.dart';
+import 'package:bootx_app/features/profile/presentation/widgets/edit_profile_body.dart';
 import 'package:bootx_app/features/profile/presentation/widgets/profile_header_widget.dart';
 import 'package:bootx_app/features/profile/presentation/widgets/profile_menu_item_widget.dart';
 import 'package:flutter/material.dart';
@@ -21,15 +21,17 @@ class ProfileBody extends StatelessWidget {
         ProfileMenuItemWidget(
           icon: Icons.person_outline,
           title: 'Profile',
-          onTap: () => showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (_) => BlocProvider.value(
-              value: context.read<ProfileBloc>(),
-              child: EditProfileBottomSheet(user: user),
-            ),
-          ),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => BlocProvider.value(
+                  value: context.read<ProfileBloc>(),
+                  child: EditProfileBody(userEntity: user),
+                ),
+              ),
+            );
+          },
         ),
         ProfileMenuItemWidget(
           icon: Icons.local_shipping_outlined,

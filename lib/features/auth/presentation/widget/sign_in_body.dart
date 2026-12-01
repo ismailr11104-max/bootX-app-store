@@ -73,9 +73,13 @@ class _SignInBodyState extends State<SignInBody> {
               ),
               const SizedBox(height: 24),
               BlocConsumer<SignInBloc, SignInState>(
-                listener: (context, state) {
+                listener: (context, state) async {
                   if (state is SignInSuccess) {
                     PrefManger.SharedPrefManger().setBool('isSignIn', true);
+                    await PrefManger.SharedPrefManger().setString(
+                      'user_name',
+                      state.user.name,
+                    );
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(

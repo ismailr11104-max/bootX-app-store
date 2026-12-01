@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 
 abstract class ProfileState extends Equatable {
   const ProfileState();
+
   @override
   List<Object?> get props => [];
 }
@@ -13,15 +14,18 @@ class ProfileLoading extends ProfileState {}
 
 class ProfileLoaded extends ProfileState {
   final UserEntity user;
+  final String? imagePath;
   final String? successMessage;
-  const ProfileLoaded(this.user, {this.successMessage});
+
+  const ProfileLoaded(this.user, {this.imagePath, this.successMessage});
 
   @override
-  List<Object?> get props => [user, successMessage];
+  List<Object?> get props => [user, imagePath, successMessage];
 }
 
 class ProfileError extends ProfileState {
   final String message;
+
   const ProfileError(this.message);
 
   @override

@@ -259,6 +259,7 @@ void setupServiceLocator() {
     () => ProfileBloc(
       getProfileUseCase: getIt<GetProfileUseCase>(),
       updateProfileUseCase: getIt<UpdateProfileUseCase>(),
+      prefManger: getIt<PrefManger>(),
     ),
   );
 }

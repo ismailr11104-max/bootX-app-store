@@ -74,4 +74,6 @@ class PrefManger {
     await _preferences.remove(_tokenKey);
     await _preferences.remove(_refreshTokenKey);
   }
+
+  String? getUserName() => getString('user_name');
 }
