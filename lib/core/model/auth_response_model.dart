@@ -1,4 +1,4 @@
-import 'package:bootx_app/features/auth/data/model/user_model.dart';
+import 'package:bootx_app/core/model/user_model.dart';
 
 class AuthResponseModel {
   final String accessToken;
