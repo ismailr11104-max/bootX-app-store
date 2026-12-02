@@ -1,51 +1,58 @@
 import 'package:bootx_app/core/entity/product_entity.dart';
+import 'package:bootx_app/features/search/domain/entities/filter_params.dart';
 import 'package:equatable/equatable.dart';
 
 sealed class SearchState extends Equatable {
   final List<String> history;
+  final String query;
+  final FilterParams activeFilters;
 
-  const SearchState({this.history = const []});
+  const SearchState({
+    this.history = const [],
+    this.query = '',
+    this.activeFilters = const FilterParams(),
+  });
 
   @override
-  List<Object?> get props => [history];
+  List<Object?> get props => [history, query, activeFilters];
 }
 
 class SearchInitial extends SearchState {
-  const SearchInitial({super.history});
+  const SearchInitial({super.history, super.query, super.activeFilters});
 }
 
 class SearchLoading extends SearchState {
-  const SearchLoading({super.history});
+  const SearchLoading({super.history, super.query, super.activeFilters});
 }
 
 class SearchSuccess extends SearchState {
   final List<ProductEntity> products;
-  final String query;
 
   const SearchSuccess({
     required this.products,
-    required this.query,
-    required super.history,
+    super.history,
+    super.query,
+    super.activeFilters,
   });
 
   @override
-  List<Object> get props => [products, query];
+  List<Object?> get props => [...super.props, products];
 }
 
 class SearchEmpty extends SearchState {
-  final String query;
-
-  const SearchEmpty({required this.query, required super.history});
-
-  @override
-  List<Object> get props => [query];
+  const SearchEmpty({super.history, super.query, super.activeFilters});
 }
 
 class SearchError extends SearchState {
   final String message;
 
-  const SearchError({required this.message, required super.history});
+  const SearchError({
+    required this.message,
+    super.history,
+    super.query,
+    super.activeFilters,
+  });
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [...super.props, message];
 }

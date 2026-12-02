@@ -1,6 +1,7 @@
 import 'package:bootx_app/core/wigets/custom_search_bar.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_event.dart';
+import 'package:bootx_app/features/search/presentation/widget/filter_bottom_sheet.dart';
 import 'package:bootx_app/features/search/presentation/widget/search_body_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,13 +36,29 @@ class _SearchBlocViewState extends State<SearchBlocView> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomSearchBar(
-          controller: _searchController,
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.clear),
-            onPressed: _clearSearch,
-          ),
-          onSubmitted: _searchProducts,
+        Row(
+          children: [
+            Expanded(
+              child: CustomSearchBar(
+                controller: _searchController,
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: _clearSearch,
+                ),
+                onSubmitted: _searchProducts,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: IconButton(
+                onPressed: () {
+                  FilterBottomSheet.show(context);
+                },
+                icon: const Icon(Icons.tune),
+              ),
+            ),
+          ],
         ),
 
         const SizedBox(height: 16),
