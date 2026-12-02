@@ -79,3 +79,4 @@ class _SearchBlocViewState extends State<SearchBlocView> {
     );
   }
 }
+
