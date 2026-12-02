@@ -1,3 +1,4 @@
+
 import 'package:bootx_app/core/wigets/custom_button.dart';
 import 'package:bootx_app/features/search/domain/entities/filter_params.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
@@ -87,6 +88,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,12 +106,17 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             const SizedBox(height: 16),
             FilterActions(onReset: resetFilters),
             const SizedBox(height: 24),
+            FilterActions(onReset: resetFilters),
+
+            const SizedBox(height: 24),
             FilterSizeSection(
               selectedSize: selectedSize,
               onSizeSelected: (size) {
                 setState(() => selectedSize = size);
               },
             ),
+            const SizedBox(height: 24),
+
             const SizedBox(height: 24),
             FilterPriceSection(
               priceRange: priceRange,
@@ -122,6 +129,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               width: double.infinity,
               height: 54,
               child: CustomButton(text: 'Apply', onPressed: applyFilters),
+
+            const SizedBox(height: 24),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: applyFilters,
+                child: const Text('Apply'),
+              ),
+
             ),
           ],
         ),

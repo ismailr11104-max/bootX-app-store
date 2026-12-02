@@ -1,3 +1,7 @@
+
+import 'package:bootx_app/core/wigets/custom_search_bar.dart';
+import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/core/wigets/custom_search_bar.dart';
 import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
@@ -15,6 +19,7 @@ class Homebody extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
+          child: Column(children: [CustomSearchBar(), CategoryBlocView()]),
           child: Column(
             children: [
               CustomSearchBar(
@@ -32,6 +37,9 @@ class Homebody extends StatelessWidget {
                       ),
                     ),
                   );
+
+                  Navigator.of(context).pushNamed(SearchPage.searchRoute);
+
                 },
                 readOnly: true,
               ),
