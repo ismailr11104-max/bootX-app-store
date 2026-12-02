@@ -1,10 +1,15 @@
 import 'package:bootx_app/core/wigets/custom_search_bar.dart';
+
+=======
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_event.dart';
 import 'package:bootx_app/features/search/presentation/widget/filter_bottom_sheet.dart';
 import 'package:bootx_app/features/search/presentation/widget/search_body_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../controller/search_bloc/search_bloc.dart';
+import '../controller/search_bloc/search_event.dart';
 
 class SearchBlocView extends StatefulWidget {
   const SearchBlocView({super.key});
