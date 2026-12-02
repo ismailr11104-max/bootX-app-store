@@ -1,4 +1,3 @@
-
 import 'package:bootx_app/core/utils/app_colors.dart';
 import 'package:bootx_app/core/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +9,6 @@ class FilterActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -41,14 +39,6 @@ class FilterActions extends StatelessWidget {
             ),
           ),
         ),
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text(
-          'Filters',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        TextButton(onPressed: onReset, child: const Text('RESET')),
       ],
     );
   }

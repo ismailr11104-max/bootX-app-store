@@ -1,4 +1,3 @@
-
 import 'package:bootx_app/core/entity/product_entity.dart';
 import 'package:bootx_app/core/helper_functions/get_dummy_product.dart';
 import 'package:bootx_app/core/utils/app_image.dart';
@@ -10,8 +9,6 @@ import 'package:bootx_app/features/cart/presentation/controller/cart_event.dart'
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_event.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_state.dart';
-import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
-import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_state.dart';
@@ -46,27 +43,10 @@ class SearchBodyContent extends StatelessWidget {
         }
 
         if (state is SearchError) {
-          return Center(
-            child: AppErrorView(message: state.message),
-          );
-        }
-
-        if (state is SearchSuccess) {
-          return _buildProducts(context, state.products);
           return Center(child: AppErrorView(message: state.message));
         }
 
         if (state is SearchSuccess) {
-          return CustomScrollView(
-            slivers: [
-              ProductGridView(
-                products: state.products,
-                onProductTap: (_) =>
-                    Navigator.of(context)
-                        .pushNamed(ProductDetailsPage.detailsRoute),
-              ),
-            ],
-          );
           return _buildProducts(context, state.products);
         }
 
@@ -80,7 +60,6 @@ class SearchBodyContent extends StatelessWidget {
                   onSelect: onSelect,
                   onDelete: onDelete,
                 ),
-
               if (state is SearchEmpty)
                 Expanded(
                   child: Center(
@@ -92,7 +71,7 @@ class SearchBodyContent extends StatelessWidget {
                     ),
                   ),
                 )
-              else if (state.history.isEmpty)
+              else if (state is SearchInitial && state.history.isEmpty)
                 const Expanded(
                   child: Center(
                     child: AppEmptyView(
@@ -113,10 +92,6 @@ class SearchBodyContent extends StatelessWidget {
     );
   }
 
-  Widget _buildProducts(
-    BuildContext context,
-    List<ProductEntity> products,
-  ) {
   Widget _buildProducts(BuildContext context, List<ProductEntity> products) {
     return BlocBuilder<FavouriteBloc, FavouriteState>(
       builder: (context, favouriteState) {
@@ -139,9 +114,6 @@ class SearchBodyContent extends StatelessWidget {
                 );
               },
               onFavoriteTap: (product) {
-                favouriteBloc.add(
-                  ToggleFavouriteEvent(product),
-                );
                 favouriteBloc.add(ToggleFavouriteEvent(product));
               },
               onProductTap: (product) {
