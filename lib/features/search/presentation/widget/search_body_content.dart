@@ -1,20 +1,17 @@
+
 import 'package:bootx_app/core/entity/product_entity.dart';
 import 'package:bootx_app/core/helper_functions/get_dummy_product.dart';
 import 'package:bootx_app/core/utils/app_image.dart';
 import 'package:bootx_app/core/wigets/app_empty_view.dart';
 import 'package:bootx_app/core/wigets/app_error_view.dart';
 import 'package:bootx_app/core/wigets/product_grid_view.dart';
-<<<<<<< Updated upstream
-=======
 import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
 import 'package:bootx_app/features/cart/presentation/controller/cart_event.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_event.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_state.dart';
 import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
->>>>>>> Stashed changes
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
-import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_state.dart';
 import 'package:bootx_app/features/search/presentation/widget/search_history_view.dart';
 import 'package:flutter/material.dart';
@@ -47,24 +44,13 @@ class SearchBodyContent extends StatelessWidget {
         }
 
         if (state is SearchError) {
-          return Center(child: AppErrorView(message: state.message));
+          return Center(
+            child: AppErrorView(message: state.message),
+          );
         }
 
         if (state is SearchSuccess) {
-<<<<<<< Updated upstream
-          return CustomScrollView(
-            slivers: [
-              ProductGridView(
-                products: state.products,
-                onProductTap: (_) =>
-                    Navigator.of(context)
-                        .pushNamed(ProductDetailsPage.detailsRoute),
-              ),
-            ],
-          );
-=======
           return _buildProducts(context, state.products);
->>>>>>> Stashed changes
         }
 
         if (state is SearchInitial || state is SearchEmpty) {
@@ -110,7 +96,10 @@ class SearchBodyContent extends StatelessWidget {
     );
   }
 
-  Widget _buildProducts(BuildContext context, List<ProductEntity> products) {
+  Widget _buildProducts(
+    BuildContext context,
+    List<ProductEntity> products,
+  ) {
     return BlocBuilder<FavouriteBloc, FavouriteState>(
       builder: (context, favouriteState) {
         final favouriteBloc = context.read<FavouriteBloc>();
@@ -132,7 +121,9 @@ class SearchBodyContent extends StatelessWidget {
                 );
               },
               onFavoriteTap: (product) {
-                favouriteBloc.add(ToggleFavouriteEvent(product));
+                favouriteBloc.add(
+                  ToggleFavouriteEvent(product),
+                );
               },
               onProductTap: (product) {
                 Navigator.of(context).pushNamed(
