@@ -12,6 +12,8 @@ import 'package:bootx_app/features/favorite/presentation/controller/favourite_ev
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_state.dart';
 import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
+import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
+import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_state.dart';
 import 'package:bootx_app/features/search/presentation/widget/search_history_view.dart';
 import 'package:flutter/material.dart';
@@ -50,6 +52,21 @@ class SearchBodyContent extends StatelessWidget {
         }
 
         if (state is SearchSuccess) {
+          return _buildProducts(context, state.products);
+          return Center(child: AppErrorView(message: state.message));
+        }
+
+        if (state is SearchSuccess) {
+          return CustomScrollView(
+            slivers: [
+              ProductGridView(
+                products: state.products,
+                onProductTap: (_) =>
+                    Navigator.of(context)
+                        .pushNamed(ProductDetailsPage.detailsRoute),
+              ),
+            ],
+          );
           return _buildProducts(context, state.products);
         }
 
@@ -100,6 +117,7 @@ class SearchBodyContent extends StatelessWidget {
     BuildContext context,
     List<ProductEntity> products,
   ) {
+  Widget _buildProducts(BuildContext context, List<ProductEntity> products) {
     return BlocBuilder<FavouriteBloc, FavouriteState>(
       builder: (context, favouriteState) {
         final favouriteBloc = context.read<FavouriteBloc>();
@@ -124,6 +142,7 @@ class SearchBodyContent extends StatelessWidget {
                 favouriteBloc.add(
                   ToggleFavouriteEvent(product),
                 );
+                favouriteBloc.add(ToggleFavouriteEvent(product));
               },
               onProductTap: (product) {
                 Navigator.of(context).pushNamed(
