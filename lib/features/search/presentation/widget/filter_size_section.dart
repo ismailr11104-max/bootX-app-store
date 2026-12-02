@@ -1,3 +1,6 @@
+import 'package:bootx_app/core/utils/app_colors.dart';
+import 'package:bootx_app/core/utils/app_text_styles.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 
 class FilterSizeSection extends StatelessWidget {
@@ -17,6 +20,52 @@ class FilterSizeSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          'Size',
+          style: AppTextStyles.medium18.copyWith(
+            color: AppColors.textLightPrimary,
+          ),
+        ),
+        const SizedBox(height: 14),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: sizes.map((size) {
+              final isSelected = selectedSize == size;
+              return Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: ChoiceChip(
+                  label: Text(
+                    'EU $size',
+                    style: AppTextStyles.regular14.copyWith(
+                      color: isSelected
+                          ? Colors.white
+                          : AppColors.textLightSecondary,
+                      fontWeight: isSelected
+                          ? FontWeight.w500
+                          : FontWeight.w400,
+                    ),
+                  ),
+                  selected: isSelected,
+                  showCheckmark: false,
+                  selectedColor: AppColors.primary,
+                  backgroundColor: const Color(0xFFE9ECEF),
+                  side: BorderSide.none,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  onSelected: (selected) {
+                    onSizeSelected(selected ? size : null);
+                  },
+                ),
+              );
+            }).toList(),
+          ),
         const Text(
           'Size',
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),

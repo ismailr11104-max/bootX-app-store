@@ -3,6 +3,8 @@ import 'package:bootx_app/core/wigets/custom_search_bar.dart';
 import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
 import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/core/wigets/custom_search_bar.dart';
+import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/features/home/presentation/widget/category_bloc_view.dart';
 import 'package:bootx_app/features/home/presentation/widget/product_bloc_view.dart';
 import 'package:bootx_app/features/search/presentation/page/search_page.dart';
@@ -37,6 +39,7 @@ class Homebody extends StatelessWidget {
                   );
 
                   Navigator.of(context).pushNamed(SearchPage.searchRoute);
+
                 },
                 readOnly: true,
               ),
