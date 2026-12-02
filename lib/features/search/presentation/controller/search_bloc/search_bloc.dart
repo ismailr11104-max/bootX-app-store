@@ -1,3 +1,4 @@
+import 'package:bootx_app/features/search/domain/usecase/filter_products_usecase.dart';
 import 'package:bootx_app/features/search/domain/usecase/search_history_usecases.dart';
 import 'package:bootx_app/features/search/domain/usecase/search_products_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,18 +11,20 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   final GetSearchHistoryUseCase getSearchHistoryUseCase;
   final SaveSearchQueryUseCase saveSearchQueryUseCase;
   final DeleteSearchQueryUseCase deleteSearchQueryUseCase;
+  final FilterProductsUseCase filterProductsUseCase;
 
   SearchBloc({
     required this.searchProductsUseCase,
     required this.getSearchHistoryUseCase,
     required this.saveSearchQueryUseCase,
     required this.deleteSearchQueryUseCase,
+    required this.filterProductsUseCase,
   }) : super(const SearchInitial()) {
     on<LoadSearchHistoryEvent>(_onLoadSearchHistory);
-
     on<SearchProductsEvent>(_onSearchProducts);
-
     on<DeleteSearchHistoryEvent>(_onDeleteSearchHistory);
+    on<ApplyFiltersEvent>(_onApplyFilters);
+    on<ResetFiltersEvent>(_onResetFilters);
 
     add(const LoadSearchHistoryEvent());
   }
@@ -53,16 +56,12 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       return;
     }
 
-    final currentHistory = state.history;
-
-    emit(SearchLoading(history: currentHistory));
-
     await saveSearchQueryUseCase(query);
 
     final historyResult = await getSearchHistoryUseCase();
 
     final updatedHistory = historyResult.fold(
-      (failure) => currentHistory,
+      (failure) => state.history,
       (history) => history,
     );
 
@@ -110,5 +109,41 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
         );
       },
     );
+  }
+
+  Future<void> _onApplyFilters(
+    ApplyFiltersEvent event,
+    Emitter<SearchState> emit,
+  ) async {
+    emit(const SearchLoading());
+
+    final result = await filterProductsUseCase(event.params);
+
+    result.fold(
+      (failure) {
+        emit(SearchError(message: failure.message));
+      },
+      (products) {
+        if (products.isEmpty) {
+          emit(const SearchEmpty(query: ''));
+        } else {
+          emit(
+            SearchSuccess(
+              products: products,
+              query: '',
+              history: state.history,
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  Future<void> _onResetFilters(
+    ResetFiltersEvent event,
+    Emitter<SearchState> emit,
+  ) async {
+    emit(const SearchInitial());
+    add(const LoadSearchHistoryEvent());
   }
 }

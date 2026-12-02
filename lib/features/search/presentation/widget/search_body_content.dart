@@ -1,8 +1,18 @@
+import 'package:bootx_app/core/entity/product_entity.dart';
 import 'package:bootx_app/core/helper_functions/get_dummy_product.dart';
 import 'package:bootx_app/core/utils/app_image.dart';
 import 'package:bootx_app/core/wigets/app_empty_view.dart';
 import 'package:bootx_app/core/wigets/app_error_view.dart';
 import 'package:bootx_app/core/wigets/product_grid_view.dart';
+<<<<<<< Updated upstream
+=======
+import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
+import 'package:bootx_app/features/cart/presentation/controller/cart_event.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_event.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_state.dart';
+import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
+>>>>>>> Stashed changes
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_state.dart';
@@ -37,10 +47,11 @@ class SearchBodyContent extends StatelessWidget {
         }
 
         if (state is SearchError) {
-          return AppErrorView(message: state.message);
+          return Center(child: AppErrorView(message: state.message));
         }
 
         if (state is SearchSuccess) {
+<<<<<<< Updated upstream
           return CustomScrollView(
             slivers: [
               ProductGridView(
@@ -51,6 +62,9 @@ class SearchBodyContent extends StatelessWidget {
               ),
             ],
           );
+=======
+          return _buildProducts(context, state.products);
+>>>>>>> Stashed changes
         }
 
         if (state is SearchInitial || state is SearchEmpty) {
@@ -66,21 +80,25 @@ class SearchBodyContent extends StatelessWidget {
 
               if (state is SearchEmpty)
                 Expanded(
-                  child: AppEmptyView(
-                    title: 'No Products Found',
-                    subtitle:
-                        'We couldn\'t find products matching \n'
-                        '"${state.query}". Try a different keyword.',
+                  child: Center(
+                    child: AppEmptyView(
+                      title: 'No Products Found',
+                      subtitle:
+                          'We couldn\'t find products matching\n'
+                          '"${state.query}". Try a different keyword.',
+                    ),
                   ),
                 )
               else if (state.history.isEmpty)
                 const Expanded(
-                  child: AppEmptyView(
-                    title: 'Find Your Products',
-                    subtitle:
-                        'Search for your favorite products '
-                        'using the search bar above.',
-                    image: AppImage.searchEmpty,
+                  child: Center(
+                    child: AppEmptyView(
+                      title: 'Find Your Products',
+                      subtitle:
+                          'Search for your favorite products '
+                          'using the search bar above.',
+                      image: AppImage.searchEmpty,
+                    ),
                   ),
                 ),
             ],
@@ -88,6 +106,43 @@ class SearchBodyContent extends StatelessWidget {
         }
 
         return const SizedBox.shrink();
+      },
+    );
+  }
+
+  Widget _buildProducts(BuildContext context, List<ProductEntity> products) {
+    return BlocBuilder<FavouriteBloc, FavouriteState>(
+      builder: (context, favouriteState) {
+        final favouriteBloc = context.read<FavouriteBloc>();
+
+        return CustomScrollView(
+          slivers: [
+            ProductGridView(
+              products: products,
+              isProductFavorite: (product) {
+                return favouriteBloc.isFavourite(product.id);
+              },
+              onAddTap: (product) {
+                context.read<CartBloc>().add(
+                  AddProductToCartEvent(
+                    productId: product.id,
+                    quantity: 1,
+                    product: product,
+                  ),
+                );
+              },
+              onFavoriteTap: (product) {
+                favouriteBloc.add(ToggleFavouriteEvent(product));
+              },
+              onProductTap: (product) {
+                Navigator.of(context).pushNamed(
+                  ProductDetailsPage.detailsRoute,
+                  arguments: product.id,
+                );
+              },
+            ),
+          ],
+        );
       },
     );
   }
