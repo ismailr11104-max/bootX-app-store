@@ -3,8 +3,6 @@ import 'package:bootx_app/core/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
-import 'package:flutter/material.dart';
-
 
 class FilterPriceSection extends StatelessWidget {
   final RangeValues priceRange;
@@ -38,7 +36,7 @@ class FilterPriceSection extends StatelessWidget {
             thumbStrokeColor: AppColors.primary,
             thumbStrokeWidth: 2.5,
             thumbRadius: 10,
-            overlayColor: AppColors.primary.withOpacity(0.15),
+            overlayColor: AppColors.primary.withValues(alpha: 0.15),
           ),
           child: SfRangeSlider(
             min: 16.0,
@@ -68,29 +66,9 @@ class FilterPriceSection extends StatelessWidget {
               ),
             ],
           ),
-        const Text(
-          'Price',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-        RangeSlider(
-          values: priceRange,
-          min: 16,
-          max: 350,
-          divisions: 334,
-          labels: RangeLabels(
-            '\$${priceRange.start.round()}',
-            '\$${priceRange.end.round()}',
-          ),
-          onChanged: onPriceChanged,
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('\$${priceRange.start.round()}'),
-            Text('\$${priceRange.end.round()}'),
-          ],
         ),
       ],
     );
   }
 }
+

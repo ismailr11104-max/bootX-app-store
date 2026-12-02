@@ -1,7 +1,6 @@
 import 'package:bootx_app/core/utils/app_colors.dart';
 import 'package:bootx_app/core/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 
 class FilterSizeSection extends StatelessWidget {
   final double? selectedSize;
@@ -66,23 +65,6 @@ class FilterSizeSection extends StatelessWidget {
               );
             }).toList(),
           ),
-        const Text(
-          'Size',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: sizes.map((size) {
-            return ChoiceChip(
-              label: Text('EU $size'),
-              selected: selectedSize == size,
-              onSelected: (selected) {
-                onSizeSelected(selected ? size : null);
-              },
-            );
-          }).toList(),
         ),
       ],
     );
