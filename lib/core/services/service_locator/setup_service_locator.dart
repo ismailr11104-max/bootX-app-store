@@ -1,6 +1,7 @@
 import 'package:bootx_app/core/services/network/api_dio_config.dart';
 import 'package:bootx_app/core/services/network/api_service.dart';
 import 'package:bootx_app/core/services/network/api_service_impl.dart';
+import 'package:bootx_app/core/services/shared_preferences/shared_pref_manger.dart';
 import 'package:bootx_app/features/auth/data/date_sourse/sign_in_remote_data_source.dart';
 import 'package:bootx_app/features/auth/data/date_sourse/sign_in_remote_data_source_impl.dart';
 import 'package:bootx_app/features/auth/data/date_sourse/sign_up_remote_data_source.dart';
@@ -11,6 +12,24 @@ import 'package:bootx_app/features/auth/domain/repo/sign_in_repository.dart';
 import 'package:bootx_app/features/auth/domain/repo/sign_up_repository.dart';
 import 'package:bootx_app/features/auth/presentation/bloc/sign_in_bloc/sign_in_bloc.dart';
 import 'package:bootx_app/features/auth/presentation/bloc/sign_up_bloc/sign_up_bloc.dart';
+import 'package:bootx_app/features/cart/data/data_sources/cart_remote_datasource.dart';
+import 'package:bootx_app/features/cart/data/data_sources/cart_remote_datasource_impl.dart';
+import 'package:bootx_app/features/cart/data/repo/cart_repository_impl.dart';
+import 'package:bootx_app/features/cart/domain/repo/cart_repo.dart';
+import 'package:bootx_app/features/cart/domain/usecase/add_cart_usecase.dart';
+import 'package:bootx_app/features/cart/domain/usecase/clear_cart_usecase.dart';
+import 'package:bootx_app/features/cart/domain/usecase/get_cart_usecase.dart';
+import 'package:bootx_app/features/cart/domain/usecase/remove_cart_item_usecase.dart';
+import 'package:bootx_app/features/cart/domain/usecase/update_cart_item_usecase.dart';
+import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
+import 'package:bootx_app/features/favorite/data/data_source/favourite_remote_data_source.dart';
+import 'package:bootx_app/features/favorite/data/data_source/favourite_remote_data_source_impl.dart';
+import 'package:bootx_app/features/favorite/data/repo/favourite_repository_impl.dart';
+import 'package:bootx_app/features/favorite/domain/repo/favourite_repository.dart';
+import 'package:bootx_app/features/favorite/domain/usecase/add_favourite_usecase.dart';
+import 'package:bootx_app/features/favorite/domain/usecase/get_favourites_usecase.dart';
+import 'package:bootx_app/features/favorite/domain/usecase/remove_favourite_usecase.dart';
+import 'package:bootx_app/features/favorite/presentation/controller/favourite_bloc.dart';
 import 'package:bootx_app/features/home/data/data_source/category_remote_data_source.dart';
 import 'package:bootx_app/features/home/data/data_source/category_remote_data_source_impl.dart';
 import 'package:bootx_app/features/home/data/data_source/product_remote_data_source.dart';
@@ -23,8 +42,6 @@ import 'package:bootx_app/features/home/domain/usecase/get_categories_usecase.da
 import 'package:bootx_app/features/home/domain/usecase/get_product_usecase.dart';
 import 'package:bootx_app/features/home/presentation/controller/bloc_category/bloc_category_bloc.dart';
 import 'package:bootx_app/features/home/presentation/controller/bloc_product/product_bloc.dart';
-<<<<<<< Updated upstream
-=======
 import 'package:bootx_app/features/product_details/data/data_source/product_details_remote_data_source.dart';
 import 'package:bootx_app/features/product_details/data/data_source/product_details_remote_data_source_impl.dart';
 import 'package:bootx_app/features/product_details/data/repo/product_details_repository_impl.dart';
@@ -54,7 +71,13 @@ import 'package:bootx_app/features/search/domain/usecase/filter_products_usecase
 import 'package:bootx_app/features/search/domain/usecase/search_history_usecases.dart';
 import 'package:bootx_app/features/search/domain/usecase/search_products_usecase.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
->>>>>>> Stashed changes
+import 'package:bootx_app/features/search/data/repo/search_history_repository_impl.dart';
+import 'package:bootx_app/features/search/data/repo/search_repository_impl.dart';
+import 'package:bootx_app/features/search/domain/repo/search_history_repository.dart';
+import 'package:bootx_app/features/search/domain/repo/search_repository.dart';
+import 'package:bootx_app/features/search/domain/usecase/search_history_usecases.dart';
+import 'package:bootx_app/features/search/domain/usecase/search_products_usecase.dart';
+import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -62,14 +85,16 @@ final getIt = GetIt.instance;
 
 void setupServiceLocator() {
   // Core
-<<<<<<< Updated upstream
+
   getIt.registerLazySingleton<Dio>(() => ApiDioConfig.createDio());
-=======
   getIt.registerLazySingleton<PrefManger>(() => PrefManger.SharedPrefManger());
   getIt.registerLazySingleton<Dio>(
         () => ApiDioConfig.createDio(getIt<PrefManger>()),
   );
->>>>>>> Stashed changes
+  getIt.registerLazySingleton<PrefManger>(() => PrefManger.SharedPrefManger());
+  getIt.registerLazySingleton<Dio>(
+    () => ApiDioConfig.createDio(getIt<PrefManger>()),
+  );
   getIt.registerLazySingleton<ApiService>(() => ApiServiceImpl(getIt<Dio>()));
 
   // Sign In Feature
@@ -77,16 +102,18 @@ void setupServiceLocator() {
         () => SignInRemoteDataSourceImpl(getIt<ApiService>()),
   );
   getIt.registerLazySingleton<SignInRepository>(
-<<<<<<< Updated upstream
+
     () =>
         SignInRepositoryImpl(remoteDataSource: getIt<SignInRemoteDataSource>()),
-=======
         () =>
         SignInRepositoryImpl(
           remoteDataSource: getIt<SignInRemoteDataSource>(),
           prefManger: getIt<PrefManger>(),
         ),
->>>>>>> Stashed changes
+    () => SignInRepositoryImpl(
+      remoteDataSource: getIt<SignInRemoteDataSource>(),
+      prefManger: getIt<PrefManger>(),
+    ),
   );
   getIt.registerFactory<SignInBloc>(
         () => SignInBloc(getIt<SignInRepository>()),
@@ -97,16 +124,18 @@ void setupServiceLocator() {
         () => SignUpRemoteDataSourceImpl(getIt<ApiService>()),
   );
   getIt.registerLazySingleton<SignUpRepository>(
-<<<<<<< Updated upstream
+
     () =>
         SignUpRepositoryImpl(remoteDataSource: getIt<SignUpRemoteDataSource>()),
-=======
         () =>
         SignUpRepositoryImpl(
           remoteDataSource: getIt<SignUpRemoteDataSource>(),
           prefManger: getIt<PrefManger>(),
         ),
->>>>>>> Stashed changes
+    () => SignUpRepositoryImpl(
+      remoteDataSource: getIt<SignUpRemoteDataSource>(),
+      prefManger: getIt<PrefManger>(),
+    ),
   );
   getIt.registerFactory<SignUpBloc>(
         () => SignUpBloc(repository: getIt<SignUpRepository>()),
@@ -139,8 +168,6 @@ void setupServiceLocator() {
   getIt.registerFactory<ProductBloc>(
         () => ProductBloc(getProductUseCase: getIt<GetProductUseCase>()),
   );
-<<<<<<< Updated upstream
-=======
 
   // Search Feature
   getIt.registerLazySingleton<SearchRemoteDataSource>(
@@ -288,5 +315,132 @@ void setupServiceLocator() {
           prefManger: getIt<PrefManger>(),
         ),
   );
->>>>>>> Stashed changes
+
+  // Search Feature
+  getIt.registerLazySingleton<SearchRemoteDataSource>(
+    () => SearchRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<SearchRepository>(
+    () =>
+        SearchRepositoryImpl(remoteDataSource: getIt<SearchRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<SearchProductsUseCase>(
+    () => SearchProductsUseCase(getIt<SearchRepository>()),
+  );
+  getIt.registerLazySingleton<SearchHistoryLocalDataSource>(
+    () => SearchHistoryLocalDataSourceImpl(prefManger: getIt<PrefManger>()),
+  );
+  getIt.registerLazySingleton<SearchHistoryRepository>(
+    () => SearchHistoryRepositoryImpl(
+      localDataSource: getIt<SearchHistoryLocalDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetSearchHistoryUseCase>(
+    () => GetSearchHistoryUseCase(getIt<SearchHistoryRepository>()),
+  );
+  getIt.registerLazySingleton<SaveSearchQueryUseCase>(
+    () => SaveSearchQueryUseCase(getIt<SearchHistoryRepository>()),
+  );
+  getIt.registerLazySingleton<DeleteSearchQueryUseCase>(
+    () => DeleteSearchQueryUseCase(getIt<SearchHistoryRepository>()),
+  );
+  getIt.registerFactory<SearchBloc>(
+    () => SearchBloc(
+      searchProductsUseCase: getIt<SearchProductsUseCase>(),
+      getSearchHistoryUseCase: getIt<GetSearchHistoryUseCase>(),
+      saveSearchQueryUseCase: getIt<SaveSearchQueryUseCase>(),
+      deleteSearchQueryUseCase: getIt<DeleteSearchQueryUseCase>(),
+    ),
+  );
+
+  // Product Details Feature
+  getIt.registerLazySingleton<ProductDetailsRemoteDataSource>(
+    () => ProductDetailsRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<ProductDetailsRepository>(
+    () => ProductDetailsRepositoryImpl(getIt<ProductDetailsRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetProductDetailsUseCase>(
+    () => GetProductDetailsUseCase(getIt<ProductDetailsRepository>()),
+  );
+  getIt.registerFactory<ProductDetailsBloc>(
+    () => ProductDetailsBloc(getIt<GetProductDetailsUseCase>()),
+  );
+
+  // Favourite Feature
+  getIt.registerLazySingleton<FavouriteRemoteDataSource>(
+    () => FavouriteRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<FavouriteRepository>(
+    () => FavouriteRepositoryImpl(getIt<FavouriteRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetFavouritesUseCase>(
+    () => GetFavouritesUseCase(getIt<FavouriteRepository>()),
+  );
+  getIt.registerLazySingleton<RemoveFavouriteUseCase>(
+    () => RemoveFavouriteUseCase(getIt<FavouriteRepository>()),
+  );
+  getIt.registerLazySingleton<AddFavouriteUseCase>(
+    () => AddFavouriteUseCase(getIt<FavouriteRepository>()),
+  );
+  getIt.registerFactory<FavouriteBloc>(
+    () => FavouriteBloc(
+      getFavouritesUseCase: getIt<GetFavouritesUseCase>(),
+      addFavouriteUseCase: getIt<AddFavouriteUseCase>(),
+      removeFavouriteUseCase: getIt<RemoveFavouriteUseCase>(),
+    ),
+  );
+
+  // Cart Feature
+  getIt.registerLazySingleton<CartRemoteDataSource>(
+    () => CartRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<CartRepository>(
+    () => CartRepositoryImpl(getIt<CartRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetCartUseCase>(
+    () => GetCartUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<AddToCartUseCase>(
+    () => AddToCartUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<UpdateCartItemUseCase>(
+    () => UpdateCartItemUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<RemoveCartItemUseCase>(
+    () => RemoveCartItemUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<ClearCartUseCase>(
+    () => ClearCartUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerFactory<CartBloc>(
+    () => CartBloc(
+      getCart: getIt<GetCartUseCase>(),
+      addToCart: getIt<AddToCartUseCase>(),
+      updateCartItem: getIt<UpdateCartItemUseCase>(),
+      removeCartItem: getIt<RemoveCartItemUseCase>(),
+      clearCart: getIt<ClearCartUseCase>(),
+    ),
+  );
+
+  // Profile Feature
+  getIt.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(getIt<ProfileRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetProfileUseCase>(
+    () => GetProfileUseCase(getIt<ProfileRepository>()),
+  );
+  getIt.registerLazySingleton<UpdateProfileUseCase>(
+    () => UpdateProfileUseCase(getIt<ProfileRepository>()),
+  );
+  getIt.registerFactory<ProfileBloc>(
+    () => ProfileBloc(
+      getProfileUseCase: getIt<GetProfileUseCase>(),
+      updateProfileUseCase: getIt<UpdateProfileUseCase>(),
+      prefManger: getIt<PrefManger>(),
+    ),
+  );
 }

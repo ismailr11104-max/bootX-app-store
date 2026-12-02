@@ -14,6 +14,7 @@ import 'package:bootx_app/features/favorite/presentation/controller/favourite_st
 import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 >>>>>>> Stashed changes
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_bloc.dart';
+import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:bootx_app/features/search/presentation/controller/search_bloc/search_state.dart';
 import 'package:bootx_app/features/search/presentation/widget/search_history_view.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,14 @@ class SearchBodyContent extends StatelessWidget {
         if (state is SearchSuccess) {
 <<<<<<< Updated upstream
           return CustomScrollView(
-            slivers: [ProductGridView(products: state.products)],
+            slivers: [
+              ProductGridView(
+                products: state.products,
+                onProductTap: (_) =>
+                    Navigator.of(context)
+                        .pushNamed(ProductDetailsPage.detailsRoute),
+              ),
+            ],
           );
 =======
           return _buildProducts(context, state.products);

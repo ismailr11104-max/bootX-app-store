@@ -8,6 +8,7 @@ class CustomTextFormField extends StatefulWidget {
   final TextEditingController? controller;
   final TextInputType? keyboardType;
   final bool isPassword;
+  final bool readOnly;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
 
@@ -20,6 +21,7 @@ class CustomTextFormField extends StatefulWidget {
     this.isPassword = false,
     this.validator,
     this.onChanged,
+    this.readOnly = false,
   });
 
   @override
@@ -57,6 +59,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           controller: widget.controller,
           keyboardType: widget.keyboardType,
           obscureText: _isObscured,
+          readOnly: widget.readOnly,
           validator: widget.validator,
           onChanged: widget.onChanged,
           style: AppTextStyles.regular14.copyWith(

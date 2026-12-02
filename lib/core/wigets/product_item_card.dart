@@ -1,30 +1,43 @@
+import 'package:bootx_app/core/entity/product_entity.dart';
 import 'package:bootx_app/core/utils/app_colors.dart';
 import 'package:bootx_app/core/utils/app_text_styles.dart';
 import 'package:bootx_app/core/wigets/custom_network_image.dart';
+import 'package:bootx_app/core/wigets/favorite_heart_button.dart';
+import 'package:bootx_app/features/cart/presentation/controller/cart_bloc.dart';
+import 'package:bootx_app/features/product_details/presentation/page/product_details_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProductItemCard extends StatelessWidget {
-  final String title;
-  final String? tag;
-  final double price;
-  final String imageUrl;
-  final VoidCallback? onTap;
+  final ProductEntity productEntity;
   final VoidCallback? onAddTap;
+  final VoidCallback? onFavoriteTap;
+  final bool isAdded;
+  final bool isFavorite;
 
   const ProductItemCard({
     super.key,
-    required this.title,
-    this.tag = 'BEST SELLER',
-    required this.price,
-    required this.imageUrl,
-    this.onTap,
     this.onAddTap,
+    this.onFavoriteTap,
+    this.isAdded = true,
+    this.isFavorite = false,
+    required this.productEntity,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => BlocProvider.value(
+              value: context.read<CartBloc>(),
+              child: ProductDetailsPage(productId: productEntity.id),
+            ),
+          ),
+        );
+      },
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
@@ -41,41 +54,36 @@ class ProductItemCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(
-                  bottom: 6,
-                  top: 6,
-                  right: 6,
-                  left: 6,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: CustomNetworkImage(
-                    width: double.infinity,
-                    height: double.infinity,
-                    imageUrl: imageUrl,
-                    fit: BoxFit.cover,
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: CustomNetworkImage(
+                        width: double.infinity,
+                        height: double.infinity,
+                        imageUrl: productEntity.image,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
-                ),
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    child: FavoriteHeartButton(
+                      isFavorite: isFavorite,
+                      onTap: onFavoriteTap,
+                    ),
+                  ),
+                ],
               ),
             ),
-            if (tag != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                child: Text(
-                  tag!.toUpperCase(),
-                  style: AppTextStyles.medium12.copyWith(
-                    color: AppColors.primary,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
-
             const SizedBox(height: 4),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14.0),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Text(
-                title,
+                productEntity.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.medium18.copyWith(
@@ -84,38 +92,42 @@ class ProductItemCard extends StatelessWidget {
                 ),
               ),
             ),
-
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: 14.0, bottom: 14.0),
+                  padding: const EdgeInsets.only(left: 14, bottom: 14),
                   child: Text(
-                    '\$$price',
+                    '\$${productEntity.price}',
                     style: AppTextStyles.medium16.copyWith(
                       color: AppColors.textLightPrimary,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: onAddTap,
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF5B9EE1),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(16),
-                        bottomRight: Radius.circular(20),
+                Visibility(
+                  visible: isAdded,
+                  child: Skeleton.leaf(
+                    child: GestureDetector(
+                      onTap: onAddTap,
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF5B9EE1),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(20),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.add_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
                       ),
-                    ),
-                    child: const Icon(
-                      Icons.add_rounded,
-                      color: Colors.white,
-                      size: 24,
                     ),
                   ),
                 ),
