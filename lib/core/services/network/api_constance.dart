@@ -7,4 +7,14 @@ class ApiConstance {
   static const String productDetails = '/api/products';
   static const String categories = '/api/categories';
   static const String search = '/api/search';
+<<<<<<< Updated upstream
+=======
+  static const String favorites = '/api/favorites';
+  static const String removeFavorite = '/api/favorites/{productId}';
+  static const String cart = '/api/cart';
+  static String removeCartItem(String productId) => '/api/cart/$productId';
+  static String updateCartItem(String productId) => '/api/cart/$productId';
+  static const String authProfile = 'api/auth/profile';
+  static const String filterProducts = 'api/products/filter';
+>>>>>>> Stashed changes
 }
